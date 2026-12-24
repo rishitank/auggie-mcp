@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import http from 'node:http';
 import { spawn } from 'node:child_process';
+import { setTimeout as wait } from 'node:timers/promises';
 
 const port = process.env.AUGGIE_MCP_HTTP_PORT || '5052';
 
@@ -15,8 +16,6 @@ const child = spawn('node', ['dist/server.js'], {
   env: serverEnv,
   stdio: ['ignore', 'pipe', 'pipe'],
 });
-
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const waitHealth = async () => {
   const maxAttempts = 30;

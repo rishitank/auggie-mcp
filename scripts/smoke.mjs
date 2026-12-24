@@ -1,11 +1,8 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const cwd = resolve(__dirname, '..');
+const cwd = resolve(import.meta.dirname, '..');
 
 const run = (cmd, args, env = {}) => {
   return new Promise((resolvePromise, reject) => {

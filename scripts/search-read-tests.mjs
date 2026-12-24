@@ -1,12 +1,9 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const cwd = resolve(__dirname, '..');
+const cwd = resolve(import.meta.dirname, '..');
 
 (async () => {
   const pkg = JSON.parse(readFileSync(resolve(cwd, 'package.json'), 'utf8'));

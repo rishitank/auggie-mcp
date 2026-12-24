@@ -11,13 +11,10 @@ import {
   searchInText,
 } from './lib/project.js';
 import { execFile, spawn } from 'child_process';
-import { fileURLToPath } from 'url';
 import { composePlanInstruction, composeReviewInstruction } from './compose.js';
 import http from 'http';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-void __dirname; // ensure lint doesn't flag unused in ESM context
+void import.meta.dirname; // ensure lint doesn't flag unused in ESM context
 
 const runExecFile = (
   cmd: string,
