@@ -17,7 +17,6 @@ const child = spawn('node', ['dist/server.js'], {
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 
-
 const waitHealth = async () => {
   const maxAttempts = 30;
   for (let i = 0; i < maxAttempts; i++) {
