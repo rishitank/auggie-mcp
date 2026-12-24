@@ -1,11 +1,8 @@
 import { promises as fs } from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 // dist/lib -> project root
-export const REPO_ROOT = path.resolve(__dirname, '../..');
+export const REPO_ROOT = path.resolve(import.meta.dirname, '../..');
 
 export const safeReadFile = async (
   relPath: string,
